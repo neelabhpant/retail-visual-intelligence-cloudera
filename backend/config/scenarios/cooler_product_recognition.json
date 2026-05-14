@@ -1,0 +1,37 @@
+{
+    "id": "cooler_product_recognition",
+    "name": "Cooler Product Recognition",
+    "description": "Identifies products picked up from cooler via OpenSearch visual matching. Detects bottles, cups, and other holdable items, then queries product catalog for specific SKU identification.",
+    "video": "video/inside_the_Retail_store.mp4",
+    "scenario_type": "product_recognition",
+    "zones": [
+        {
+            "id": "zone_cooler",
+            "label": "Beverage Cooler",
+            "department": "Beverages",
+            "polygon": [[0, 0], [1920, 0], [1920, 1080], [0, 1080]],
+            "dwell_threshold_seconds": 10,
+            "color": "#06B6D4"
+        }
+    ],
+    "agents": [
+        "product_recognizer",
+        "inventory_analyst",
+        "product_recommendation"
+    ],
+    "detection_config": {
+        "model": "yolov8s.pt",
+        "confidence_threshold": 0.4,
+        "target_classes": [0, 39, 41, 46, 47, 48, 49]
+    },
+    "product_recognition_config": {
+        "opensearch_enabled": true,
+        "product_classes": [39, 41, 46, 47, 48, 49, 52, 53, 54],
+        "overlap_iomin_threshold": 0.15,
+        "proximity_ratio": 0.3,
+        "debounce_seconds": 5.0,
+        "min_consecutive_frames": 3,
+        "top_k_matches": 3,
+        "min_confidence": 0.70
+    }
+}

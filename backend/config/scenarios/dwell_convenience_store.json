@@ -1,0 +1,44 @@
+{
+    "id": "dwell_convenience_store",
+    "name": "Customer Dwell — Convenience Store",
+    "description": "Detects prolonged customer browsing in checkout, aisle, and product shelf zones",
+    "video": "video/inside_the_Retail_store.mp4",
+    "zones": [
+        {
+            "id": "zone_a",
+            "label": "Checkout Counter",
+            "department": "Front End",
+            "polygon": [[1000, 0], [1500, 0], [1500, 520], [1000, 520]],
+            "dwell_threshold_seconds": 15,
+            "color": "#EF4444"
+        },
+        {
+            "id": "zone_b",
+            "label": "Main Aisle",
+            "department": "General",
+            "polygon": [[400, 300], [950, 300], [950, 1080], [400, 1080]],
+            "dwell_threshold_seconds": 20,
+            "color": "#3B82F6"
+        },
+        {
+            "id": "zone_c",
+            "label": "Product Shelves",
+            "department": "Merchandise",
+            "polygon": [[1100, 540], [1920, 540], [1920, 1080], [1100, 1080]],
+            "dwell_threshold_seconds": 15,
+            "color": "#10B981"
+        }
+    ],
+    "agents": [
+        "inventory_analyst",
+        "staffing_coordinator",
+        "historical_analyzer",
+        "recommendation_engine"
+    ],
+    "detection_config": {
+        "model": "yolov8s.pt",
+        "confidence_threshold": 0.5,
+        "target_classes": [0],
+        "tracker": "botsort.yaml"
+    }
+}
